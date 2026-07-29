@@ -1,0 +1,170 @@
+:root{
+    --bg: #ffffff;
+    --text: #111;
+    --nav-bg: rgba(0,0,0,0.8);
+    --hero-overlay: rgba(0,0,0,.6);
+    --button-bg: #e74c3c;
+    --button-text: #fff;
+    --card-bg: #ffffff;
+}
+
+body{
+    margin:0;
+    font-family:Arial, sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    position:relative;
+    min-height:100vh;
+}
+
+h1, h2, h3, p, a, button {
+    text-shadow: 0 0 2px rgba(255,255,255,0.45);
+}
+
+body > * {
+    position: relative;
+    z-index: 1;
+}
+
+.navbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background:var(--nav-bg);
+    padding:15px 50px;
+}
+
+.logo{
+    color:white;
+    font-size:28px;
+    font-weight:bold;
+}
+
+.nav-links{
+    display:flex;
+    list-style:none;
+}
+
+.nav-links li{
+    margin-left:25px;
+}
+
+.nav-links a{
+    color:white;
+    text-decoration:none;
+    transition:.3s;
+}
+
+.nav-links a:hover{
+    color:red;
+}
+.hero{
+    height:90vh;
+    background:url("logo.jpg") center/cover;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+}
+
+.hero-content{
+    color:white;
+    background:var(--hero-overlay);
+    padding:40px;
+    border-radius:15px;
+}
+
+button{
+    background:var(--button-bg);
+    color:var(--button-text);
+    border:none;
+    padding:12px 18px;
+    font-size:16px;
+    cursor:pointer;
+    border-radius:8px;
+}
+
+button:hover{
+    filter:brightness(.95);
+}
+
+.small-btn{
+    padding:6px 10px;
+    font-size:14px;
+    border-radius:6px;
+}
+
+.wishlist-btn{
+    background:transparent;
+    color:var(--button-bg);
+    border:1px solid var(--button-bg);
+}
+
+.wishlist-btn.active{
+    background:var(--button-bg);
+    color:var(--button-text);
+}
+html{
+    scroll-behavior:smooth;
+}
+
+Fade in sections
+
+section{
+    animation:fadeIn 1.2s;
+}
+
+@keyframes fadeIn{
+from{
+opacity:0;
+transform:translateY(40px);
+}
+
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    background:url("ChatGPT Image Jul 5, 2026, 07_37_41 PM.png") center center no-repeat;
+    background-size:cover;
+    background-position:center;
+    opacity:0.16;
+    z-index:-1;
+    pointer-events:none;
+}
+
+.contact-page::before {
+    display: none;
+}
+
+.contact-page .hero {
+    background:url("ChatGPT Image Jul 5, 2026, 07_37_41 PM.png") center/cover no-repeat;
+    min-height:100vh;
+}
+
+.contact-page .hero-content {
+    background: transparent;
+    padding: 40px;
+    border-radius: 15px;
+}
+
+.contact-page .hero-content h2,
+.contact-page .hero-content p {
+    color: #fff;
+    text-shadow: 0 0 4px rgba(0,0,0,0.8);
+}
+
+/* Dark theme */
+.theme-dark{
+    --bg: #0f1720;
+    --text: #e6eef6;
+    --nav-bg: rgba(10,10,10,0.8);
+    --hero-overlay: rgba(0,0,0,0.7);
+    --button-bg: #1f8feb;
+    --button-text: #fff;
+    --card-bg: #0b0f14;
+}

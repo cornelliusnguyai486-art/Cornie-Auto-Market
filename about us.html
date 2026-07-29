@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>CORNIE AUTO MARKET</title>
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="contact-page">
+     <nav style="padding: 15px 20px; background: var(--nav-bg);">
+    <a href="index.html" style="color: white; margin-right: 10px;">Home</a>
+    <a href="products.html" style="color: white; margin-right: 10px;">Products</a>
+    <a href="cart.html" style="color: white; margin-right: 10px;">Cart</a>
+    <a href="login.html" style="color: white; margin-right: 10px;">Login</a>
+    <a href="profile.html" style="color: white; margin-right: 10px;">Profile</a>
+    <a href="about us.html" style="color: white; margin-right: 10px;">About Us</a>
+    <a href="contact us.html" style="color: white; margin-right: 10px;">Contact Us</a>
+    <button id="themeToggle" style="float:right; background:opaque; border:1px solid white; color:white; padding:6px 10px; border-radius:6px;">Theme</button>
+  </nav>
+
+  <div class="container my-4">
+    <div class="card">
+      <div class="card-body">
+
+  <section class="hero">
+    <div class="hero-content">
+      <h1 style="color:green;">About Us</h1>
+      <h3 style="color: yellow;">Who We Are</h3>
+      <p>We are a team of passionate individuals dedicated to giving our customers the best products and services.</p>
+      <p style="color: orange;">Simply an ultimate motor experience!!!!!</p>
+      <p>We are committed to providing our customers with the highest quality products and services, ensuring that they have a seamless and enjoyable experience with us.</p>
+    </div>
+  </section>
+
+  <section class="hero intro-section">
+    <div class="hero-content">
+      <h3 style="color: green;">Contact Details</h3>
+        <p style="color: yellow;"> 📞CONTACT US ON: 0789333424</p>
+        <p style="color: yellow;"> INSTAGRAM: @cornieautomarket</p>
+        <p style="color: yellow;"> X: @cornieautomarket</p>
+      <p style="color:yellow">📍WE ARE LOCATED AT: Bunyala Rd, Nairobi</p>
+    </div>
+  </section>
+  <div>
+    <img src="Screenshot 2026-07-05 202132.png" 
+  </div>
+      </div>
+    </div>
+  </div>
+  <script>
+  (function(){
+    function applyTheme(){ if(localStorage.getItem('cornie_theme')==='dark') document.documentElement.classList.add('theme-dark'); else document.documentElement.classList.remove('theme-dark'); }
+    applyTheme();
+    const t = document.getElementById('themeToggle');
+    if(t) t.addEventListener('click', ()=>{ const cur = localStorage.getItem('cornie_theme'); localStorage.setItem('cornie_theme', cur==='dark'?'light':'dark'); applyTheme(); });
+  })();
+  </script>
+</body>
+</html>

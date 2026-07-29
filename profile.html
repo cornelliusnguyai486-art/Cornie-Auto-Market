@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>CORNIE AUTO MARKET - Profile</title>
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="contact-page">
+  <nav style="padding: 15px 20px; background: var(--nav-bg);">
+    <a href="index.html" style="color: white; margin-right: 10px;">Home</a>
+    <a href="products.html" style="color: white; margin-right: 10px;">Products</a>
+    <a href="cart.html" style="color: white; margin-right: 10px;">Cart</a>
+    <a href="login.html" style="color: white; margin-right: 10px;">Login</a>
+    <a href="profile.html" style="color: white; margin-right: 10px;">Profile</a>
+    <a href="about us.html" style="color: white; margin-right: 10px;">About Us</a>
+    <a href="contact us.html" style="color: white; margin-right: 10px;">Contact Us</a>
+    <button id="themeToggle" style="float:right; background:opaque; border:1px solid white; color:white; padding:6px 10px; border-radius:6px;">Theme</button>
+  </nav>
+
+  <div class="container my-4">
+    <div class="card">
+      <div class="card-body">
+
+  <section class="hero">
+    <div class="hero-content">
+      <h2 style="color: yellow;">Your Profile</h2>
+      <div id="profileBox" style="background: rgba(255,255,255,0.05); padding: 16px; border-radius: 8px; display: inline-block; min-width:260px; vertical-align:top;">
+        <p style="color: orange;">Not signed in. <a href="login.html" style="color:lightblue;">Sign in</a></p>
+      </div>
+      <div style="display:inline-block; vertical-align:top; margin-left:20px;">
+        <div style="margin-bottom:8px;">
+          <button id="logoutBtn" style="display:none;background:#c0392b;color:#fff;padding:6px 10px;border:none;border-radius:6px;cursor:pointer;">Logout</button>
+        </div>
+        <div>
+          <button id="themeToggle" style="background:transparent;border:1px solid white;color:white;padding:6px 10px;border-radius:6px;">Theme</button>
+        </div>
+      </div>
+      <div style="clear:both; height:12px;"></div>
+
+      <section style="margin-top:14px;">
+        <h3 style="color: yellow;">Purchase History</h3>
+        <div id="purchases" style="background: rgba(255,255,255,0.03); padding:12px; border-radius:8px; min-height:60px;">
+          <p style="color: orange;">No purchases yet.</p>
+        </div>
+      </section>
+
+      <section style="margin-top:14px;">
+        <h3 style="color: yellow;">Wishlist</h3>
+        <div id="wishlist" style="background: rgba(255,255,255,0.03); padding:12px; border-radius:8px; min-height:60px;">
+          <p style="color: orange;">No wishlist items.</p>
+        </div>
+      </section>
+    </div>
+  </section>
+      </div>
+    </div>
+  </div>
+  <script>
+    function renderProfile() {
+      const box = document.getElementById('profileBox');
+      const logoutBtn = document.getElementById('logoutBtn');
+      const purchasesEl = document.getElementById('purchases');
+      const wishlistEl = document.getElementById('wishlist');
+      const raw = localStorage.getItem('cornie_logged_user');
+      function clearLists(){ purchasesEl.innerHTML = '<p style="color: orange;">No purchases yet.</p>'; wishlistEl.innerHTML = '<p style="color: orange;">No wishlist items.</p>'; }
+      if (!raw) {
+        box.innerHTML = '<p style="color: orange;">Not signed in. <a href="login.html" style="color:lightblue;">Sign in</a></p>';
+        logoutBtn.style.display = 'none';
+        clearLists();
+        return;
+      }
+      const user = JSON.parse(raw);
+      box.innerHTML = `
+        <p style="color: orange;"><strong>Name:</strong> ${user.name}</p>
+        <p style="color: orange;"><strong>Email:</strong> ${user.email}</p>
+      `;
+      logoutBtn.style.display = 'inline-block';
+      logoutBtn.onclick = () => {
+        localStorage.removeItem('cornie_logged_user');
+        renderProfile();
+      };
+
+      // Load purchases and wishlist
+      const purchases = JSON.parse(localStorage.getItem('cornie_purchases_'+user.email) || '[]');
+      if (purchases.length){
+        purchasesEl.innerHTML = purchases.map(p=>`<div style="padding:8px;border-bottom:1px solid rgba(255,255,255,0.04)"><strong>${p.name}</strong><div style="color:orange">${p.price} — ${new Date(p.date).toLocaleString()}</div></div>`).join('');
+      } else { purchasesEl.innerHTML = '<p style="color: orange;">No purchases yet.</p>'; }
+
+      const wishlist = JSON.parse(localStorage.getItem('cornie_wishlist_'+user.email) || '[]');
+      if (wishlist.length){
+        wishlistEl.innerHTML = wishlist.map(p=>`<div style="padding:8px;border-bottom:1px solid rgba(255,255,255,0.04)"><strong>${p.name}</strong><div style="color:orange">${p.price}</div></div>`).join('');
+      } else { wishlistEl.innerHTML = '<p style="color: orange;">No wishlist items.</p>'; }
+    }
+
+    // Theme toggle
+    const themeToggle = document.getElementById('themeToggle');
+    function applyTheme(){ if(localStorage.getItem('cornie_theme')==='dark') document.documentElement.classList.add('theme-dark'); else document.documentElement.classList.remove('theme-dark'); }
+    applyTheme();
+    themeToggle.onclick = ()=>{ const cur=localStorage.getItem('cornie_theme'); localStorage.setItem('cornie_theme', cur==='dark'?'light':'dark'); applyTheme(); };
+
+    renderProfile();
+  </script>
+</body>
+</html>
